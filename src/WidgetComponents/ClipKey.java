@@ -19,6 +19,8 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
 	private static int
 		displayFontSize = 50,
 		keyFontSize = 42;
+	private static String
+		systemFont = "Arial";
 	
 	private JTextField 
 		displayField;
@@ -71,6 +73,10 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
     {
     	keyFontSize = fontSize;
     }
+    public static void setSystemFont(String font)
+    {
+    	systemFont = font;
+    }
     
     private void buildWidgets() 
     {
@@ -80,7 +86,7 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
 
         // Text field to show typed output
         displayField = new JTextField();
-        displayField.setFont(new Font("Arial", Font.PLAIN, displayFontSize));
+        displayField.setFont(new Font(systemFont, Font.PLAIN, displayFontSize));
         displayField.setHorizontalAlignment(JTextField.CENTER);
         add(displayField, BorderLayout.NORTH);
 
@@ -89,7 +95,7 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
 
         shiftButton = new JToggleButton(SHIFT_TEXT);
         shiftButton.setFocusable(false); // Prevents buttons from stealing focus from text box
-		shiftButton.setFont(new Font("Arial", Font.BOLD, keyFontSize));
+		shiftButton.setFont(new Font(systemFont, Font.BOLD, keyFontSize));
 		shiftButton.addActionListener(new KeyPressListener(SHIFT_TEXT));
 		JButton backSpaceButton = new JButton(BACKSPACE_TEXT);
 		backSpaceButton.setFocusable(false); // Prevents buttons from stealing focus from text box
@@ -105,7 +111,7 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
             {
         		JButton button = new JButton(key);
         		button.setFocusable(false); // Prevents buttons from stealing focus from text box
-        		button.setFont(new Font("Arial", Font.BOLD, keyFontSize));
+        		button.setFont(new Font(systemFont, Font.BOLD, keyFontSize));
         		button.addActionListener(new KeyPressListener(key));
         		rowPanel[i].add(button);
             }
@@ -121,7 +127,7 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
             {
         		JButton button = new JButton(key);
         		button.setFocusable(false); // Prevents buttons from stealing focus from text box
-        		button.setFont(new Font("Arial", Font.BOLD, keyFontSize));
+        		button.setFont(new Font(systemFont, Font.BOLD, keyFontSize));
         		button.addActionListener(new KeyPressListener(key));
         		rowPanelShift[i].add(button);
             }
