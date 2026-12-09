@@ -1,0 +1,4 @@
+<Build>
+	<ClipKey extendedSetBackgroundPanelColorTemplate="51, 51, 51" extendedSetButtonBackgroundColorTemplate="0, 0, 0" extendedSetButtonForegroundColorTemplate="204, 204, 204" extendedSetupTaskbar="./src/ApplicationBuilder/build-icon_sm.png" setDisplayFieldBackground="0, 0, 0" setDisplayFieldForeground="204, 255, 255" setDisplayFontSize="50" setKeyFontSize="42" setLocation="100, 300" setMinimumSize="1000, 465" setTitle="" >
+	</ClipKey>
+</Build>

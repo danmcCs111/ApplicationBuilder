@@ -32,6 +32,7 @@ import ShapeWidgetComponents.ShapeCreator;
 import ShapeWidgetComponents.ShapeCreatorEditPanel;
 import ShapeWidgetComponents.ShapeCreatorToolBarPanel;
 import WidgetComponents.ApplicationLayoutEditor;
+import WidgetComponents.ClipKey;
 import WidgetComponents.DatabaseEditor;
 import WidgetComponents.DatabaseResponseNodeTextArea;
 import WidgetComponents.PageParserUploader;
@@ -118,6 +119,7 @@ public class WidgetAttributes
 		INITIAL_CLASSES.add(VideoChannelPlayer.class);
 		INITIAL_CLASSES.add(VideoChannelsPlayer.class);
 		INITIAL_CLASSES.add(OpenVideoChannelsUpdater.class);
+		INITIAL_CLASSES.add(ClipKey.class);
 	}
 	private static final ArrayList<Class<?>> 
 		COMPONENT_CLASSES = new ArrayList<Class<?>>();
@@ -161,6 +163,7 @@ public class WidgetAttributes
 		COMPONENT_CLASSES.add(PageParserUploader.class);
 		COMPONENT_CLASSES.add(ReplicateDatabase.class);
 		COMPONENT_CLASSES.add(OpenVideoChannelsUpdater.class);
+		COMPONENT_CLASSES.add(ClipKey.class);
 	}
 	//TODO replace :(
 	private static final HashMap<Class<?>, String []> EXTENDED_METHODS = new HashMap<Class<?>, String []>();
@@ -380,6 +383,13 @@ public class WidgetAttributes
 				ExtendedAttributeParam.getMethodDefinition(ExtendedSetButtonForegroundColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef())
 		});
 		EXTENDED_METHODS.put(OpenVideoChannelsUpdater.class, new String [] {
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetupTaskbar.class, ExtendedMethodArgDef.ExtendedFileSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetLookAndFeel.class, ExtendedMethodArgDef.LookAndFeelClassNameSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetBackgroundPanelColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetButtonBackgroundColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetButtonForegroundColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef())
+		});
+		EXTENDED_METHODS.put(ClipKey.class, new String [] {
 				ExtendedAttributeParam.getMethodDefinition(ExtendedSetupTaskbar.class, ExtendedMethodArgDef.ExtendedFileSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedSetLookAndFeel.class, ExtendedMethodArgDef.LookAndFeelClassNameSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedSetBackgroundPanelColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef()),
