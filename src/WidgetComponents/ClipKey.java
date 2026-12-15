@@ -34,22 +34,24 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
     private static Color
     	displayFieldBackground = null,
     	displayFieldForeground = null;
-    private static String 
+    private static final String 
     	BACKSPACE_TEXT = "BACKSPACE",
-    	SHIFT_TEXT = "SHIFT";
+    	SHIFT_TEXT = "SHIFT",
+    	SPACE_TEXT = "SPACE",
+    	CLEAR_TEXT = "CLEAR";
     private static final String[][] 
     	rows = 
         {
             {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="},
             {"q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "[", "]", "\\"},
             {"a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'"},
-            {"z", "x", "c", "v", "b", "n", "m", ",", ".", "/", "SPACE"}
+            {"z", "x", "c", "v", "b", "n", "m", ",", ".", "/", SPACE_TEXT}
         },
         rowsShift = {
     		{"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "_", "+"},
             {"Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "{", "}", "|"},
             {"A", "S", "D", "F", "G", "H", "J", "K", "L", ":", "\""},
-            {"Z", "X", "C", "V", "B", "N", "M", "<", ">", "?", "SPACE"}	
+            {"Z", "X", "C", "V", "B", "N", "M", "<", ">", "?", SPACE_TEXT}	
         };
 
     public ClipKey() 
@@ -97,10 +99,15 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
         shiftButton.setFocusable(false); // Prevents buttons from stealing focus from text box
 		shiftButton.setFont(new Font(systemFont, Font.BOLD, keyFontSize));
 		shiftButton.addActionListener(new KeyPressListener(SHIFT_TEXT));
+		
 		JButton backSpaceButton = new JButton(BACKSPACE_TEXT);
 		backSpaceButton.setFocusable(false); // Prevents buttons from stealing focus from text box
 		backSpaceButton.setFont(new Font("Arial", Font.BOLD, keyFontSize));
 		backSpaceButton.addActionListener(new KeyPressListener(BACKSPACE_TEXT));
+		JButton clearButton = new JButton(CLEAR_TEXT);
+		clearButton.setFocusable(false); // Prevents buttons from stealing focus from text box
+		clearButton.setFont(new Font("Arial", Font.BOLD, keyFontSize));
+		clearButton.addActionListener(new KeyPressListener(CLEAR_TEXT));
         
 		rowPanel = new JPanel[rows.length];
         for (int i = 0; i < rows.length; i++) 
@@ -138,7 +145,11 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
         innerKeyPanel.add(keyboardPanel, BorderLayout.NORTH);
         add(keyboardPanel, BorderLayout.SOUTH);
         add(shiftButton, BorderLayout.WEST);
-        add(backSpaceButton, BorderLayout.EAST);
+        JPanel eastPanel = new JPanel();
+        eastPanel.setLayout(new FlowLayout());
+        eastPanel.add(clearButton);
+        eastPanel.add(backSpaceButton);
+        add(eastPanel, BorderLayout.EAST);
         
         ColorTemplate.setBackgroundColorPanel(this, ColorTemplate.getPanelBackgroundColor());
 		ColorTemplate.setBackgroundColorButtons(this, ColorTemplate.getButtonBackgroundColor());
@@ -182,16 +193,19 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
 
             switch (key) 
             {
-                case "BACKSPACE":
+                case BACKSPACE_TEXT:
                     if (!currentText.isEmpty()) 
                     {
                         displayField.setText(currentText.substring(0, currentText.length() - 1));
                     }
                     break;
-                case "SPACE":
+                case SPACE_TEXT:
                     displayField.setText(currentText + " ");
                     break;
-                case "SHIFT":
+                case CLEAR_TEXT:
+                	displayField.setText("");
+                	break;
+                case SHIFT_TEXT:
                     //adjust panel.
                 	if(shiftButton.isSelected())
                 	{
