@@ -1,6 +1,8 @@
 package WidgetComponents;
 
 import javax.swing.*;
+import javax.swing.event.CaretEvent;
+import javax.swing.event.CaretListener;
 
 import Graphics2D.ColorTemplate;
 import Properties.LoggingMessages;
@@ -166,6 +168,13 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
 		{
 			displayField.setForeground(displayFieldForeground);
 		}
+		
+		displayField.addCaretListener(new CaretListener() {
+			@Override
+			public void caretUpdate(CaretEvent e) {
+				copyToClipboard(displayField.getText());
+			}
+		});
         
         setVisible(true);
     }
@@ -228,7 +237,6 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
                     break;
             }
             
-            copyToClipboard(displayField.getText());
         }
     }
 
