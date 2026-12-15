@@ -91,7 +91,7 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
         add(displayField, BorderLayout.NORTH);
 
 
-        keyboardPanel = new JPanel(new GridLayout(rows.length, 1, 5, 5));
+        keyboardPanel = new JPanel(new GridLayout(rows.length, 1, 0, 0));
 
         shiftButton = new JToggleButton(SHIFT_TEXT);
         shiftButton.setFocusable(false); // Prevents buttons from stealing focus from text box
@@ -106,7 +106,7 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
         for (int i = 0; i < rows.length; i++) 
         {
         	String [] row = rows[i];
-            rowPanel[i] = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
+            rowPanel[i] = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
             for (String key : row) 
             {
         		JButton button = new JButton(key);
@@ -122,7 +122,7 @@ public class ClipKey extends JFrame implements PostWidgetBuildProcessing
         for (int i = 0; i < rowsShift.length; i++) 
         {
         	String [] row = rowsShift[i];
-            rowPanelShift[i] = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
+            rowPanelShift[i] = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
             for (String key : row) 
             {
         		JButton button = new JButton(key);
