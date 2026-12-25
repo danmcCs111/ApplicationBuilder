@@ -37,7 +37,6 @@ import javax.swing.border.EmptyBorder;
 import ActionListeners.ArrayActionListener;
 import ActionListenersImpl.LaunchUrlActionListener;
 import Actions.CommandExecutor;
-import ApplicationBuilder.QueryUpdateTool;
 import Graphics2D.ColorTemplate;
 import Graphics2D.GraphicsUtil;
 import HttpDatabaseRequest.HttpRequestHandler.ProcessType;
@@ -744,35 +743,17 @@ public class VideoChannelsPlayerTab extends JPanel implements DefaultAndScaledIm
 			@Override
 			public void actionPerformed(ActionEvent e) 
 			{
-				Point 
-					scrnPoint = updateViewer.getLocationOnScreen();
 				String 
 					absPath = bookmarksPath;
 				FileSelection 
 					fs = new FileSelection("./Application Builder.jar");
-				String 
-					stripFilterStr = "";
 				
-				for(int i = 0; i < stripFilter.size(); i++)
-				{
-					String s = stripFilter.get(i);
-					stripFilterStr += (i < stripFilter.size()+1)
-							? s + OpenVideoChannelsUpdater.NAME_DELIMITER
-							: s;
-				}
 				String [] args = new String [] {
 					fs.getFullPath(),
 					"ApplicationBuilder.ApplicationBuilder",
 					videoChannelsUpdateXml.getRelativePath(),
 					absPath, 
 					isAlphaNumeric+"", 
-					scrnPoint.x + "," + scrnPoint.y, 
-					stripFilterStr,
-					MouseDragScrollListener.getMouseDragDelay()+"",
-					MouseDragScrollListener.getMouseWheelSpin()+"",
-					MouseDragScrollListener.getUnitIncrementAdjustment()+"",
-					QueryUpdateTool.ENDPOINT,
-					QueryUpdateTool.PORT_NUMBER + ""
 				};
 				
 				LoggingMessages.printOut(args);

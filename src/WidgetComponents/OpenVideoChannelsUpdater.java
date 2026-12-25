@@ -6,7 +6,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
-import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
@@ -29,7 +28,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
 import ApplicationBuilder.ApplicationBuilder;
-import ApplicationBuilder.QueryUpdateTool;
 import Graphics2D.ColorTemplate;
 import MouseListenersImpl.LookupOrCreateYoutube;
 import MouseListenersImpl.MouseDragScrollListener;
@@ -202,6 +200,21 @@ public class OpenVideoChannelsUpdater extends JFrame implements PostWidgetBuildP
 		return kss;
 	}
 	
+	public void setDragDelay(int dragDelay)
+	{
+		MouseDragScrollListener.setMouseDragDelay(dragDelay);
+	}
+	
+	public void setWheelSpin(int wheelSpin)
+	{
+		MouseDragScrollListener.setMouseWheelSpin(wheelSpin);
+	}
+	
+	public void setUnitInc(int unitInc)
+	{
+		MouseDragScrollListener.setUnitIncrementAdjustment(unitInc);
+	}
+	
 	private void buildWidgets()
 	{
 		checkBoxes = new ArrayList<JCheckBox>();
@@ -334,7 +347,7 @@ public class OpenVideoChannelsUpdater extends JFrame implements PostWidgetBuildP
 					cb.addMouseMotionListener(mdsl);
 				}
 				
-				String filename = jbll.getPath() + "images/" + jbll.getFullLengthText()+".png";
+				String filename = jbll.getPath() + "/images/" + jbll.getFullLengthText()+".png";
 				LoggingMessages.printOut(filename);
 				FileSelection fs = new FileSelection(filename);
 				BufferedImage img = null;
@@ -563,29 +576,6 @@ public class OpenVideoChannelsUpdater extends JFrame implements PostWidgetBuildP
 			filename = args[argsIt++];
 		boolean 
 			isAlphaNumeric = Boolean.parseBoolean(args[argsIt++]);
-		String [] 
-			ptLocTmp = args[argsIt++].split(",");
-		Point 
-			loc = new Point(Integer.parseInt(ptLocTmp[0]), Integer.parseInt(ptLocTmp[1]));
-		
-		String [] stripFilterTmp = args[argsIt++].split(NAME_DELIMITER);
-		for(String s : stripFilterTmp) stripFilter.add(s);
-		
-		int
-			dragDelay = Integer.parseInt(args[argsIt++]),
-			wheelSpin = Integer.parseInt(args[argsIt++]),
-			unitInc = Integer.parseInt(args[argsIt++]);
-		MouseDragScrollListener.setMouseDragDelay(dragDelay);
-		MouseDragScrollListener.setMouseWheelSpin(wheelSpin);
-		MouseDragScrollListener.setUnitIncrementAdjustment(unitInc);
-		
-		String
-			endpointStr = args[argsIt++];
-		int
-			portNumber = Integer.parseInt(args[argsIt++]);
-		
-		QueryUpdateTool.setEndpoint(endpointStr);
-		QueryUpdateTool.setPortNumber(portNumber);
 		
 		ArrayList<JButtonLengthLimited> jblls = new ArrayList<JButtonLengthLimited>();
 		HashMap<String, String> props = PathUtility.readProperties(filename, PROPERTIES_VALUE_DELIMITER);
@@ -609,7 +599,6 @@ public class OpenVideoChannelsUpdater extends JFrame implements PostWidgetBuildP
 			jblls.sort(buttonTextComparator);
 		}
 		this.jblls = jblls;
-		this.setLocation(loc);
 //		OpenVideoChannelsUpdater ovcu = new OpenVideoChannelsUpdater(jblls);
 //		ovcu.setLocation(loc);
 	}

@@ -5,11 +5,12 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Collections;
 
-import Graphics2D.GraphicsUtil;
+import ApplicationBuilder.ApplicationBuilder;
 import Params.KeepSelection;
 import WidgetComponents.JButtonArray;
 import WidgetComponents.JButtonLengthLimited;
 import WidgetComponents.OpenVideoChannelsUpdater;
+import WidgetUtility.WidgetBuildController;
 
 public class OpenVideoChannelsUpdaterActionListener implements ActionListener
 {
@@ -47,8 +48,22 @@ public class OpenVideoChannelsUpdaterActionListener implements ActionListener
 				@Override
 				public void run() 
 				{
-					ovcu = new OpenVideoChannelsUpdater(jblls, kss);
-					GraphicsUtil.rightEdgeTopWindow(ba.getRootPane().getParent(), ovcu);
+					if(ba.getVideoBookMarksDialog() == null || ba.getVideoBookMarksDialog().getFileSelection().isEmpty())
+						return;
+					WidgetBuildController.getInstance().newWidgetBuild();
+					String[]
+						args = new String [] 
+					{
+						"",
+						ba.getVideoBookMarksDialog().getFileSelection().get(0).getPath(),
+						"true",
+					};
+					ApplicationBuilder.setApplicationArgs(args);
+					WidgetBuildController.getInstance().readProperties("./Properties/data/ChannelsUpdater.xml");//TODO.
+					WidgetBuildController.getInstance().generateGraphicalInterface(false);
+					WidgetBuildController.setSelectionIndex(0);
+//					ovcu = new OpenVideoChannelsUpdater(jblls, kss);
+//					GraphicsUtil.rightEdgeTopWindow(ba.getRootPane().getParent(), ovcu);
 				}
 			};
 			Thread t = new Thread(r);

@@ -191,7 +191,8 @@ public class ReplicateDatabase extends JPanel implements PostWidgetBuildProcessi
 	
 	private JScrollPane buildNorthPanel()
 	{
-		JScrollPane northScroll = new JScrollPane();
+		JScrollPane 
+			northScroll = new JScrollPane();
 		JPanel 
 			innerPanelO = new JPanel(),
 			innerPanelR = new JPanel(),

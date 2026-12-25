@@ -30,6 +30,11 @@ public class ApplicationBuilder
 		WidgetBuildController.getInstance().generateGraphicalInterface(false);
 	}
 	
+	public static void setApplicationArgs(String [] args)
+	{
+		argsApp = args;
+	}
+	
 	public static String [] getApplicationArgs()
 	{
 		return argsApp;

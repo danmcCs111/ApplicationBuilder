@@ -455,6 +455,11 @@ PostWidgetBuildProcessing, ButtonArray, ButtonArrayLoadingNotifier
 		KeepSelection.skip = skip;
 	}
 	
+	public VideoBookMarksDialog getVideoBookMarksDialog()
+	{
+		return vbmd;
+	}
+	
 	public final ActionListener highlightActionListener = new ActionListener() 
 	{
 		@Override
