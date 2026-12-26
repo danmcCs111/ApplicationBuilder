@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 import ApplicationBuilder.ApplicationBuilder;
+import ObjectTypeConversion.FileSelection;
 import Params.KeepSelection;
 import WidgetComponents.JButtonArray;
 import WidgetComponents.JButtonLengthLimited;
@@ -16,12 +17,15 @@ public class OpenVideoChannelsUpdaterActionListener implements ActionListener
 {
 	private JButtonArray
 		ba;
+	private FileSelection
+		fs;
 	private OpenVideoChannelsUpdater 
 		ovcu;
 	
-	public OpenVideoChannelsUpdaterActionListener(JButtonArray ba)
+	public OpenVideoChannelsUpdaterActionListener(JButtonArray ba, FileSelection fs)
 	{
 		this.ba = ba;
+		this.fs = fs;
 	}
 	
 	@Override
@@ -59,7 +63,7 @@ public class OpenVideoChannelsUpdaterActionListener implements ActionListener
 						"true",
 					};
 					ApplicationBuilder.setApplicationArgs(args);
-					WidgetBuildController.getInstance().readProperties("./Properties/data/ChannelsUpdater.xml");//TODO.
+					WidgetBuildController.getInstance().readProperties(fs.getRelativePath());//TODO.
 					WidgetBuildController.getInstance().generateGraphicalInterface(false);
 					WidgetBuildController.setSelectionIndex(0);
 //					ovcu = new OpenVideoChannelsUpdater(jblls, kss);

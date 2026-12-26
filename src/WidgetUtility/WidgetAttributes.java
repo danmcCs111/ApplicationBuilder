@@ -208,7 +208,7 @@ public class WidgetAttributes
 				ExtendedAttributeParam.getMethodDefinition(ExtendedCommandExecution.class, ExtendedMethodArgDef.CommandBuildSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedRefreshAction.class, ExtendedMethodArgDef.NameIdSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedAllVideoChannelsOpenedList.class, ExtendedMethodArgDef.NameIdSelection.getMethodArgDef()),
-				ExtendedAttributeParam.getMethodDefinition(ExtendedOpenVideoChannelsUpdater.class, ExtendedMethodArgDef.NameIdSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedOpenVideoChannelsUpdater.class, ExtendedMethodArgDef.NameIdSendAndXmlSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedScheduledCommandStartActionListener.class, ExtendedMethodArgDef.ExtendedAttributeStringParam.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedReturnLocation.class, ExtendedMethodArgDef.ExtendedPoint.getMethodArgDef())
 		});
@@ -257,7 +257,7 @@ public class WidgetAttributes
 				ExtendedAttributeParam.getMethodDefinition(ExtendedShiftFramesActionListener.class, ExtendedMethodArgDef.NameIdSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedRefreshAction.class, ExtendedMethodArgDef.NameIdSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedAllVideoChannelsOpenedList.class, ExtendedMethodArgDef.NameIdSelection.getMethodArgDef()),
-				ExtendedAttributeParam.getMethodDefinition(ExtendedOpenVideoChannelsUpdater.class, ExtendedMethodArgDef.NameIdSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedOpenVideoChannelsUpdater.class, ExtendedMethodArgDef.NameIdSendAndXmlSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedCommandExecution.class, ExtendedMethodArgDef.CommandBuildSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedReturnLocation.class, ExtendedMethodArgDef.ExtendedPoint.getMethodArgDef())
 		});
