@@ -48,6 +48,7 @@ import MouseListenersImpl.VideoSubSelectionLauncher;
 import MouseListenersImpl.VideoUpdateTimespanDialog;
 import MouseListenersImpl.YoutubeChannelVideo;
 import ObjectTypeConversion.CommandBuild;
+import ObjectTypeConversion.ContainerLocationAndDimensionToString;
 import ObjectTypeConversion.FileSelection;
 import ObjectTypeConversionEditors.TimestampEditor;
 import Properties.LoggingMessages;
@@ -747,13 +748,16 @@ public class VideoChannelsPlayerTab extends JPanel implements DefaultAndScaledIm
 					absPath = bookmarksPath;
 				FileSelection 
 					fs = new FileSelection("./Application Builder.jar");
+				ContainerLocationAndDimensionToString 
+					clds = new ContainerLocationAndDimensionToString(VideoChannelsPlayerTab.this);
 				
 				String [] args = new String [] {
 					fs.getFullPath(),
 					"ApplicationBuilder.ApplicationBuilder",
 					videoChannelsUpdateXml.getRelativePath(),
 					absPath, 
-					isAlphaNumeric+"", 
+					isAlphaNumeric+"",
+					clds.toString()
 				};
 				
 				LoggingMessages.printOut(args);

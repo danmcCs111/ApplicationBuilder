@@ -31,7 +31,9 @@ import ApplicationBuilder.ApplicationBuilder;
 import Graphics2D.ColorTemplate;
 import MouseListenersImpl.LookupOrCreateYoutube;
 import MouseListenersImpl.MouseDragScrollListener;
+import ObjectTypeConversion.ContainerLocationAndDimensionToString;
 import ObjectTypeConversion.FileSelection;
+import ObjectTypeConversion.LocationRelative;
 import Params.KeepSelection;
 import Properties.LoggingMessages;
 import Properties.PathUtility;
@@ -106,6 +108,10 @@ public class OpenVideoChannelsUpdater extends JFrame implements PostWidgetBuildP
 		killUpdate;
 	private MouseDragScrollListener 
 		mdsl = new MouseDragScrollListener();
+	private ContainerLocationAndDimensionToString 
+		clds = null;
+	private LocationRelative 
+		locationRelative = null;
 	
 	public OpenVideoChannelsUpdater()
 	{
@@ -126,6 +132,11 @@ public class OpenVideoChannelsUpdater extends JFrame implements PostWidgetBuildP
 		this.setTitle(TITLE_TEXT);
 		this.setMinimumSize(MIN_SIZE);
 		load(jblls, kss);
+	}
+	
+	public void setLocationRelative(LocationRelative lr)
+	{
+		locationRelative = lr;
 	}
 	
 	public static void setIsDragScroll(boolean isScroll)
@@ -292,6 +303,11 @@ public class OpenVideoChannelsUpdater extends JFrame implements PostWidgetBuildP
 		ColorTemplate.setForegroundColorButtons(this, ColorTemplate.getButtonForegroundColor());
 		ExtendedSetScrollBackgroundForegroundColor.applyBackgroundForeground(
 				ColorTemplate.getPanelBackgroundColor(), ColorTemplate.getButtonBackgroundColor(), scrollPane);
+		
+		if(locationRelative != null && clds != null)
+		{
+			locationRelative.setLocation(clds, this);
+		}
 		
 		this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		this.setVisible(true);
@@ -576,6 +592,11 @@ public class OpenVideoChannelsUpdater extends JFrame implements PostWidgetBuildP
 			filename = args[argsIt++];
 		boolean 
 			isAlphaNumeric = Boolean.parseBoolean(args[argsIt++]);
+		
+		if(args.length-1 >= argsIt)
+		{
+			clds = new ContainerLocationAndDimensionToString(args[argsIt++]);
+		}
 		
 		ArrayList<JButtonLengthLimited> jblls = new ArrayList<JButtonLengthLimited>();
 		HashMap<String, String> props = PathUtility.readProperties(filename, PROPERTIES_VALUE_DELIMITER);

@@ -24,8 +24,8 @@ public interface GraphicsUtil
 {
 	public static void centerWindow(Container referenceComponent, Container comp)
 	{
-		Point loc = referenceComponent.getLocationOnScreen();
-		
+		Point 
+			loc = referenceComponent.getLocationOnScreen();
 		double 
 			rw = referenceComponent.getWidth(),
 			rh = referenceComponent.getHeight(),
@@ -34,14 +34,14 @@ public interface GraphicsUtil
 		int 
 			x = loc.x + (int)((rw/2.0) - (w / 2.0)),
 			y = loc.y + (int)((rh/2.0) - (h/2.0));
-		y=(y<0)?0:y;
 		
+		y=(y<0)?0:y;
 		comp.setLocation(x, y);
 	}
 	public static void centerHeightOnlyWindow(Container referenceComponent, Container comp)
 	{
-		Point loc = referenceComponent.getLocationOnScreen();
-		
+		Point 
+			loc = referenceComponent.getLocationOnScreen();
 		double 
 			rw = referenceComponent.getWidth(),
 			rh = referenceComponent.getHeight(),
@@ -49,29 +49,30 @@ public interface GraphicsUtil
 		int 
 			x = (int)(loc.x + (rw / 2.0)),
 			y = (int)(loc.y + (rh/2.0 - h/2.0));
-		y=(y<0)?0:y;
 		
+		y=(y<0)?0:y;
 		comp.setLocation(x, y);
 	}
 	public static void centerReferenceOnlyWindow(Container referenceComponent, Container comp)
 	{
-		Point loc = referenceComponent.getLocationOnScreen();
-		
+		Point 
+			loc = referenceComponent.getLocationOnScreen();
 		double 
 			rw = referenceComponent.getWidth(),
 			rh = referenceComponent.getHeight();
 		int
 			x = (int)(loc.x + (rw / 2.0)),
 			y = (int)(loc.y + (rh/2.0));
-		y=(y<0)?0:y;
 		
+		y=(y<0)?0:y;
 		comp.setLocation(x, y);
 	}
 	public static void centerOnScreen(Component comp)
 	{
-		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-		Point loc = new Point(0, 0);
-		
+		Dimension 
+			screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		Point 
+			loc = new Point(0, 0);
 		double 
 			rw = screenSize.getWidth(),
 			rh = screenSize.getHeight(),
@@ -80,8 +81,8 @@ public interface GraphicsUtil
 		int
 			x = loc.x + (int)((rw/2.0) - (w / 2.0)),
 			y = loc.y + (int)((rh/2.0) - (h/2.0));
-		y=(y<0)?0:y;
 		
+		y=(y<0)?0:y;
 		comp.setLocation(x, y);
 	}
 	
@@ -92,32 +93,32 @@ public interface GraphicsUtil
 	
 	public static void rightEdgeTopWindow(Container referenceComponent, Container comp, int numberOfMatchedVisible)
 	{
-		Point loc = referenceComponent.getLocationOnScreen();
+		Point 
+			loc = referenceComponent.getLocationOnScreen();
 		int 
 			rw = referenceComponent.getWidth(),
 			h = comp.getHeight(),
 			x = loc.x + (rw), 
 			y = loc.y + (h * (numberOfMatchedVisible));
 		
-		Point locPoint = new Point( 
-				x,(y<0)?0:y
+		Point locPoint = new Point ( 
+			x,(y<0)?0:y
 		);
-		
 		comp.setLocation(locPoint);
 	}
 	
 	public static void rightEdgeCenterWindow(Container referenceComponent, Container comp)
 	{
-		Point loc = referenceComponent.getLocationOnScreen();
-		
+		Point 
+			loc = referenceComponent.getLocationOnScreen();
 		int 
 			rw = referenceComponent.getWidth(),
 			rh = referenceComponent.getHeight(),
 			h = comp.getHeight(),
 			x = loc.x + rw,
 			y = loc.y + (rh/2 - h/2);
-		y=(y<0)?0:y;
 		
+		y=(y<0)?0:y;
 		comp.setLocation(x, y);
 	}
 	

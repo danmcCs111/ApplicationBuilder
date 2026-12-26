@@ -16,6 +16,7 @@ import ObjectTypeConvertersImpl.IntConverter;
 import ObjectTypeConvertersImpl.IntegerConverter;
 import ObjectTypeConvertersImpl.KeyListenerConverter;
 import ObjectTypeConvertersImpl.LayoutManagerConverter;
+import ObjectTypeConvertersImpl.LocationRelativeConverter;
 import ObjectTypeConvertersImpl.LookAndFeelClassNameConverter;
 import ObjectTypeConvertersImpl.MouseAdapterConverter;
 import ObjectTypeConvertersImpl.MouseListenerConverter;
@@ -54,6 +55,7 @@ public enum ParamTypes
 	lookAndFeel(new LookAndFeelClassNameConverter()),
 	pageParser(new PageParserConverter()),
 	pageParserCollection(new PageParserCollectionConverter()),
+	locationRelative(new LocationRelativeConverter()),
 	databaseMap(new DatabaseMapConverter()),
 	databaseColumnTypeMap(new DatabaseColumnTypeMapConverter()),
 	WindowListener(new WindowListenerConverter()),
@@ -73,7 +75,7 @@ public enum ParamTypes
 	{
 		this.converter = converter;
 		this.defintionName = converter.getDefinitionClass().getName();
-		this.defintionClass = converter.getClass();
+		this.defintionClass = converter.getDefinitionClass();
 	}
 	
 	public String getDefinitionName()

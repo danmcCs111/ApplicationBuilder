@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 import ApplicationBuilder.ApplicationBuilder;
+import ObjectTypeConversion.ContainerLocationAndDimensionToString;
 import ObjectTypeConversion.FileSelection;
 import Params.KeepSelection;
 import WidgetComponents.JButtonArray;
@@ -54,6 +55,7 @@ public class OpenVideoChannelsUpdaterActionListener implements ActionListener
 				{
 					if(ba.getVideoBookMarksDialog() == null || ba.getVideoBookMarksDialog().getFileSelection().isEmpty())
 						return;
+					ContainerLocationAndDimensionToString clds = new ContainerLocationAndDimensionToString(ba.getRootPane().getContentPane());
 					WidgetBuildController.getInstance().newWidgetBuild();
 					String[]
 						args = new String [] 
@@ -61,6 +63,7 @@ public class OpenVideoChannelsUpdaterActionListener implements ActionListener
 						"",
 						ba.getVideoBookMarksDialog().getFileSelection().get(0).getPath(),
 						"true",
+						clds.toString()
 					};
 					ApplicationBuilder.setApplicationArgs(args);
 					WidgetBuildController.getInstance().readProperties(fs.getRelativePath());//TODO.
