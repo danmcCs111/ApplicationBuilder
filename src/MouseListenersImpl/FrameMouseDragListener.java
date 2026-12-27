@@ -474,7 +474,6 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 			if(vcp == null)
 			{
 				vcp = getLaunchVideoChannelPlayer(parentButton, parentButton.getPath(), launchPoint);
-				//new VideoChannelPlayer(ks.getImageIconSmall(), this, parentButton, f);
 				videoChannelPlayers.add(vcp);
 			}
 			else
@@ -485,9 +484,6 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 					int limit = vcp.getVideoChannelListView().getChannelLimit();
 					videoChannelPlayers.remove(vcp);
 					vcp.dispose();
-//					vcp = (reuseLocation) 
-//						? new VideoChannelPlayer(ks.getImageIconSmall(), this, parentButton, loc)
-//						: new VideoChannelPlayer(ks.getImageIconSmall(), this, parentButton, f);
 					vcp = (reuseLocation) 
 							? getLaunchVideoChannelPlayer(parentButton, parentButton.getPath(), loc)
 							: getLaunchVideoChannelPlayer(parentButton, parentButton.getPath(), launchPoint);

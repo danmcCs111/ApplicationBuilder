@@ -214,16 +214,6 @@ PostWidgetBuildProcessing, ButtonArray, ButtonArrayLoadingNotifier
 		LaunchUrlActionListener.setAutoCommand(cb);
 	}
 	
-	public static void setVideoChannelPlayerMinSize(Dimension minSize)//TODO.
-	{
-		VideoChannelPlayer.setMinSize(minSize);
-	}
-	
-	public static void setChannelLimit(int limit)//TODO.
-	{
-		VideoChannelListView.setChannelLimitGlobal(limit);
-	}
-	
 	public static void setMouseDragUnitIncrementAdjustment(int unitInc)
 	{
 		MouseDragScrollListener.setUnitIncrementAdjustment(unitInc);
@@ -272,11 +262,6 @@ PostWidgetBuildProcessing, ButtonArray, ButtonArrayLoadingNotifier
 		KeepSelection.setImageIconHeight(height);
 	}
 	
-	public static void setDefaultVideoListViewMinute(int minute)//TODO.
-	{
-		VideoChannelPlayer.setDefaultMinuteSetting(minute);
-	}
-	
 	public static void setBorderColorVideoChannelListView(Color c)
 	{
 		VideoChannelListView.setBorderColor(c);
@@ -290,6 +275,11 @@ PostWidgetBuildProcessing, ButtonArray, ButtonArrayLoadingNotifier
 	public static void setForegroundBackgroundColorVideoChannelListView(Color cForeground, Color cBackground)
 	{
 		VideoChannelListView.setForegroundBackgroundColor(cForeground, cBackground);
+	}
+	
+	public static void setChannelLimit(int limit)//TODO.
+	{
+		VideoChannelListView.setChannelLimitGlobal(limit);
 	}
 	
 	public static void setButtonIconHeight(int height)

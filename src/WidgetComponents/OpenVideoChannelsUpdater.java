@@ -620,8 +620,6 @@ public class OpenVideoChannelsUpdater extends JFrame implements PostWidgetBuildP
 			jblls.sort(buttonTextComparator);
 		}
 		this.jblls = jblls;
-//		OpenVideoChannelsUpdater ovcu = new OpenVideoChannelsUpdater(jblls);
-//		ovcu.setLocation(loc);
 	}
 	
 	public static void main(String [] args)

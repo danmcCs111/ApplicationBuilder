@@ -44,7 +44,6 @@ public class OpenVideoChannelsUpdaterActionListener implements ActionListener
 		{
 			ovcu.rebuildCheckBoxPanel(jblls, kss);
 			ovcu.setVisible(true);
-//			ovcu.dispose();
 		}
 		else 
 		{
@@ -70,8 +69,6 @@ public class OpenVideoChannelsUpdaterActionListener implements ActionListener
 					WidgetBuildController.getInstance().generateGraphicalInterface(false);
 					ovcu = (OpenVideoChannelsUpdater) WidgetBuildController.getInstance().getFrame();
 					WidgetBuildController.setSelectionIndex(0);
-//					ovcu = new OpenVideoChannelsUpdater(jblls, kss);
-//					GraphicsUtil.rightEdgeTopWindow(ba.getRootPane().getParent(), ovcu);
 				}
 			};
 			Thread t = new Thread(r);
