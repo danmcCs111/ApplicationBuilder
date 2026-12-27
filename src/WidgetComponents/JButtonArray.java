@@ -247,11 +247,6 @@ PostWidgetBuildProcessing, ButtonArray, ButtonArrayLoadingNotifier
 		HttpJoystickFuctionRequest.setShiftAmount(shiftPixel);
 	}
 	
-	public static void setAltFontSize(int size)
-	{
-		VideoChannelPlayerJoy.setAltFontSize(size);
-	}
-	
 	public static void setIsTouch(boolean isTouch)
 	{
 		FrameMouseDragListener.setIsTouch(isTouch);
