@@ -1,4 +1,4 @@
 <Build>
-	<VideoChannelPlayerJoy extendedSetLookAndFeel="System" setAltFontSize="24" >
+	<VideoChannelPlayerJoy extendedSetLookAndFeel="System" setAltFontSize="18" >
 	</VideoChannelPlayerJoy>
 </Build>

@@ -1,0 +1,4 @@
+<Build>
+	<ClipKey extendedSetupTaskbar="./src/ApplicationBuilder/build-icon_sm.png" setDisplayFieldBackground="0, 0, 0" setDisplayFieldForeground="204, 255, 255" setDisplayFontSize="42" setKeyFontSize="32" setLocation="100, 300" setMinimumSize="750, 385" setSystemFont="Courier" setTitle="" extendedSetLookAndFeel="System" >
+	</ClipKey>
+</Build>
