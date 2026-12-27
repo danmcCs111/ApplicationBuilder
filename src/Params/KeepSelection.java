@@ -142,7 +142,7 @@ public class KeepSelection implements ShapeDrawingCollectionLoad, Comparator<Kee
 	
 	public Point getLocationPoint()
 	{
-		return this.frame.getLocation();
+		return this.frame==null?null:this.frame.getLocation();
 	}
 	
 	public String getText()

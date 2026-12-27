@@ -125,7 +125,7 @@ public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage,
 		
 		
 		this.setTitle(getTitle(parentButton));
-		if(location.x != 0 && location.y != 0)
+		if(location != null)
 		{
 			this.setLocation(location.x, location.y);
 		}
@@ -181,7 +181,10 @@ public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage,
 		VideoChannelPlayer.this.parentButton = jbll;
 		VideoChannelPlayer.this.fmdl = VideoChannelPlayer.this;
 		VideoChannelPlayer.this.setTitle(getTitle(parentButton));
-		VideoChannelPlayer.this.setLocation(loc);
+		if(loc != null)
+		{
+			VideoChannelPlayer.this.setLocation(loc);
+		}
 		
 		buildWidgets(fmdl.getYoutubeVideos());
 	}

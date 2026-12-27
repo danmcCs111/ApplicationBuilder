@@ -104,6 +104,11 @@ public class VideoChannelPlayerJoy extends VideoChannelPlayer implements Duratio
 		return SELECT_FONT;
 	}
 	
+	public void setKeepSelectionSelector(KeepSelectionSelector kss)
+	{
+		this.kss = kss;
+	}
+	
 	@Override
 	public VideoChannelListViewJoy getVideoChannelListView()
 	{

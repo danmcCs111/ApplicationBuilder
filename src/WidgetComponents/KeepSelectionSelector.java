@@ -57,6 +57,9 @@ public class KeepSelectionSelector
 	public ArrayList<KeepSelection> getKeeps()
 	{
 		ArrayList<KeepSelection> kss = ba.getKeepSelection();
+		if(kss == null || kss.isEmpty())
+			return null;
+		
 		Collections.sort(kss, new KeepSelection());
 		return kss;
 	}
@@ -64,6 +67,9 @@ public class KeepSelectionSelector
 	public KeepSelection getSelectedKeep()
 	{
 		ArrayList<KeepSelection> keeps = getKeeps();
+		if(keeps == null || keeps.isEmpty())
+			return null;
+		
 		if(keeps.size() <= keepIndex)
 			keepIndex = 0;
 		

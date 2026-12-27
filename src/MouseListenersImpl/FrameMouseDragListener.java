@@ -36,7 +36,6 @@ import Properties.LoggingMessages;
 import WidgetComponentInterfaces.HighlightListener;
 import WidgetComponents.JButtonLengthLimited;
 import WidgetComponents.JMenuItemLaunchUrl;
-import WidgetComponents.KeepSelectionSelector;
 import WidgetComponents.VideoChannelListView;
 import WidgetComponents.VideoChannelPlayer;
 import WidgetComponents.VideoChannelPlayerJoy;
@@ -411,7 +410,7 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 		return mi4;
 	}
 	
-	private VideoChannelPlayer getLaunchVideoChannelPlayer(JButtonLengthLimited jbll, String path, Point loc)
+	public static VideoChannelPlayer getLaunchVideoChannelPlayer(JButtonLengthLimited jbll, String path, Point loc)
 	{
 		WidgetBuildController.getInstance().newWidgetBuild();
 		String [] args = new String[] {
@@ -424,19 +423,18 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 		WidgetBuildController.getInstance().readProperties(playerXml);//TODO.
 		WidgetBuildController.getInstance().generateGraphicalInterface(false);
 		VideoChannelPlayer vcp = (VideoChannelPlayer) WidgetBuildController.getInstance().getFrame();
-		vcp.parseArgs(this.parentButton, args);
+		vcp.parseArgs(jbll, args);
 		WidgetBuildController.setSelectionIndex(0);
 		
 		return vcp;
 	}
 	
-	private VideoChannelPlayerJoy getLaunchVideoChannelPlayerJoy(JButtonLengthLimited jbll, String path, Point loc, KeepSelectionSelector kss)
+	public static VideoChannelPlayerJoy getLaunchVideoChannelPlayerJoy(JButtonLengthLimited jbll)
 	{
 		WidgetBuildController.getInstance().newWidgetBuild();
 		WidgetBuildController.getInstance().readProperties(playerXmlJoy);//TODO.
 		WidgetBuildController.getInstance().generateGraphicalInterface(false);
 		VideoChannelPlayerJoy vcp = (VideoChannelPlayerJoy) WidgetBuildController.getInstance().getFrame();
-		vcp.load(this.parentButton, null);
 		WidgetBuildController.setSelectionIndex(0);
 		
 		return vcp;
@@ -479,12 +477,22 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 	@Override
 	public void buildVideoChannelPlayer(boolean reuseLocation)
 	{
-		Point launchPoint = new Point(ks.getLocationPoint().x + ks.getSize().width, ks.getLocationPoint().y);
+		Point launchPoint;
+		if(ks != null && ks.getLocationPoint() != null)
+		{
+			launchPoint = new Point(ks.getLocationPoint().x + ks.getSize().width, ks.getLocationPoint().y);
+		}
+		else
+		{
+			launchPoint = new Point(parentButton.getLocationOnScreen().x + parentButton.getSize().width, parentButton.getLocationOnScreen().y);
+		}
+		
 		if(isTouch)
 		{
 			if(vcpj == null)
 			{
-				vcpj = getLaunchVideoChannelPlayerJoy(parentButton, parentButton.getPath(), launchPoint, null);
+				vcpj = getLaunchVideoChannelPlayerJoy(parentButton);
+				vcpj.load(parentButton, null);
 			}
 			vcpj.setVideos(new ImageIcon(ks.getImg()), parentButton, FrameMouseDragListener.this.ycvs);
 		}
