@@ -33,13 +33,8 @@ import javax.swing.border.EmptyBorder;
 
 import ActionListeners.ArrayActionListener;
 import ActionListenersImpl.LaunchUrlActionListener;
-import ApplicationBuilder.ApplicationBuilder;
-import ApplicationBuilder.QueryUpdateTool;
 import Graphics2D.ColorTemplate;
 import Graphics2D.GraphicsUtil;
-import HttpDatabaseRequest.HttpDatabaseRequest;
-import HttpDatabaseRequest.HttpRequestHandler;
-import HttpDatabaseRequest.HttpRequestProcessor;
 import HttpDatabaseRequest.HttpRequestHandler.ProcessType;
 import MouseListenersImpl.LookupOrCreateYoutube;
 import MouseListenersImpl.VideoChannel;
@@ -52,13 +47,11 @@ import Properties.StringUtility;
 import WidgetComponentInterfaces.DefaultAndScaledImage;
 import WidgetComponentInterfaces.DurationLimitSubscriber;
 import WidgetComponentInterfaces.ImageReader;
-import WidgetComponentInterfaces.PostWidgetBuildProcessing;
-import WidgetComponentInterfaces.RegisterArrayActionListener;
 import WidgetComponentInterfaces.SearchSubscriber;
 import WidgetComponents.DurationLimiter.Mode;
 import WidgetExtensions.ExtendedSetScrollBackgroundForegroundColor;
 
-public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage, YoutubeVideosContainer, ArrayActionListener, PostWidgetBuildProcessing
+public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage, YoutubeVideosContainer, ArrayActionListener
 {
 	private static final long serialVersionUID = 1L;
 	
@@ -116,16 +109,10 @@ public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage,
 		fmdl;
 	private HashMap<Integer, ArrayList<YoutubeChannelVideo>>
 		ycvs;
-	private HttpRequestProcessor 
-		hrp;
-	private int 
-		rootPort = HttpRequestProcessor.getPortNumber(),
-		listenPort = HttpRequestProcessor.getPortNumber() + PORT_NUMBER_MASK;
 	
 	public VideoChannelPlayer()
 	{
-		VideoChannelPlayer.this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		RegisterArrayActionListener.addListener(this);
+		
 	}
 	
 	public VideoChannelPlayer(
@@ -192,7 +179,7 @@ public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage,
 		
 		VideoChannelPlayer.this.videoImage = ii;
 		VideoChannelPlayer.this.parentButton = jbll;
-		VideoChannelPlayer.this.fmdl =VideoChannelPlayer. this;
+		VideoChannelPlayer.this.fmdl = VideoChannelPlayer.this;
 		VideoChannelPlayer.this.setTitle(getTitle(parentButton));
 		VideoChannelPlayer.this.setLocation(loc);
 		
@@ -403,21 +390,6 @@ public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage,
 		countLabel.setText(COUNT_PREFIX + listView.getVisibleCount()  + " / " + totalCount);
 	}
 	
-	public static void main(String [] args)
-	{
-		String [] argv = new String [] {
-		"./Properties/data/VideoChannelPlayer.xml",
-		"./VideoLaunchFiles/YoutubeChannels/",
-		"Paul39s Hardware", 
-		"Paul39s Hardware - YouTube", 
-		"https://www.youtube.com/@paulshardware",
-		"9098", 
-		"361,731"};
-		VideoChannelPlayer vcp = new VideoChannelPlayer();
-		vcp.parseArgs(argv);
-		vcp.setupListener();
-	}
-
 	@Override
 	public String getDefaultImagePath() 
 	{
@@ -514,7 +486,12 @@ public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage,
 	{
 		if(ycvs == null)
 		{
-			ycvs = LookupOrCreateYoutube.lookup(parentButton.getText(), parentButton.getName(), getVideoChannelListView().getChannelLimit());	
+			int limit = VideoChannelListView.getChannelLimitGlobal();
+			if(getVideoChannelListView() != null)
+			{
+				limit = getVideoChannelListView().getChannelLimit();
+			}
+			ycvs = LookupOrCreateYoutube.lookup(parentButton.getText(), parentButton.getName(), limit);	
 		}
 		return ycvs;
 	}
@@ -549,54 +526,20 @@ public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage,
 		
 	}
 	
-	private static void provision(int rootPort, int listenPort)
+	public void parseArgs(JButtonLengthLimited parentButton, String [] args)
 	{
-		HttpDatabaseRequest.executeGetRequest(
-			QueryUpdateTool.ENDPOINT,
-			rootPort,
-			listenPort+"",
-			HttpRequestHandler.REQUEST_TYPE_HEADER_KEY,
-			HttpRequestHandler.FUNCTION_TYPE_LAUNCH_REFRESH_REQUEST);
-	}
-	
-	private void setupListener()
-	{
-		hrp = new HttpRequestProcessor(ProcessType.child, new ArrayActionListener[] {this, listView});
-		VideoSubSelectionLauncher.setPortNumber(this.rootPort);
-		HttpRequestProcessor.setPortNumber(this.listenPort);
-		hrp.listenHttp();
-		provision(rootPort, listenPort);
-	}
-
-	@Override
-	public void postExecute() 
-	{
-		parseArgs(ApplicationBuilder.argsApp);
-		setupListener();
-	}
-	
-	private void parseArgs(String [] args)
-	{
+		int argsIt = 1;
 		String
-			path = args[1],
-			buttonText = args[2],
-			fullText = args[3],
-			url = args[4],
-			portNumber = args[5];
-		
-		this.listenPort = Integer.parseInt(portNumber);
-		
-		String [] pointStr = args[6].split(",");
+			path = args[argsIt++];
+		String [] 
+			pointStr = args[argsIt++].split(",");
 		int
 			x = Integer.parseInt(pointStr[0].strip()),
 			y = Integer.parseInt(pointStr[1].strip());
 		Point 
 			loc = new Point(x, y);
 		
-		JButtonLengthLimited jbll = new JButtonLengthLimited();
-		jbll.setText(buttonText);
-		jbll.setFullText(fullText);
-		jbll.setName(url);
+		this.parentButton = parentButton;
 		
 		imageLabel.addMouseListener(new MouseAdapter() {
 			@Override
@@ -605,12 +548,12 @@ public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage,
 				switch(button)
 				{
 				case MouseEvent.BUTTON1:
-					VideoSubSelectionLauncher.launchRequest(jbll, -1);
-					urlSelect(jbll);//highlight manually
-					LaunchUrlActionListener.notifyActionListeners(jbll);
+					VideoSubSelectionLauncher.launchRequest(parentButton, -1);
+					urlSelect(parentButton);//highlight manually
+					LaunchUrlActionListener.notifyActionListeners(parentButton);
 					break;
 				case MouseEvent.BUTTON2:
-					VideoSubSelectionLauncher.launchRequest(jbll, 1);
+					VideoSubSelectionLauncher.launchRequest(parentButton, 1);
 					break;
 				case MouseEvent.BUTTON3://ignore
 					break;
@@ -618,7 +561,7 @@ public class VideoChannelPlayer extends JFrame implements DefaultAndScaledImage,
 			}
 		});
 		
-		this.setVideos(jbll, path, loc);
+		this.setVideos(parentButton, path, loc);
 	}
 	
 	

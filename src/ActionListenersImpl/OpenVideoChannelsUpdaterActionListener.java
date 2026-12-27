@@ -66,8 +66,9 @@ public class OpenVideoChannelsUpdaterActionListener implements ActionListener
 						clds.toString()
 					};
 					ApplicationBuilder.setApplicationArgs(args);
-					WidgetBuildController.getInstance().readProperties(fs.getRelativePath());//TODO.
+					WidgetBuildController.getInstance().readProperties(fs.getRelativePath());
 					WidgetBuildController.getInstance().generateGraphicalInterface(false);
+					ovcu = (OpenVideoChannelsUpdater) WidgetBuildController.getInstance().getFrame();
 					WidgetBuildController.setSelectionIndex(0);
 //					ovcu = new OpenVideoChannelsUpdater(jblls, kss);
 //					GraphicsUtil.rightEdgeTopWindow(ba.getRootPane().getParent(), ovcu);

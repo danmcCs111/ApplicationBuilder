@@ -27,10 +27,10 @@ import javax.swing.JPopupMenu;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
+import ApplicationBuilder.ApplicationBuilder;
 import Graphics2D.ColorTemplate;
 import HttpDatabaseRequest.HttpRequestHandler.ProcessType;
-import HttpDatabaseRequest.HttpRequestProcessor;
-import ObjectTypeConversion.CommandBuild;
+import ObjectTypeConversion.FileSelection;
 import Params.KeepSelection;
 import Properties.LoggingMessages;
 import WidgetComponentInterfaces.HighlightListener;
@@ -40,6 +40,7 @@ import WidgetComponents.VideoChannelListView;
 import WidgetComponents.VideoChannelPlayer;
 import WidgetComponents.VideoChannelPlayerJoy;
 import WidgetComponentsTips4Java.MenuScroller;
+import WidgetUtility.WidgetBuildController;
 
 public class FrameMouseDragListener extends MouseAdapter implements MouseListener, MouseMotionListener, HighlightListener, YoutubeVideosContainer
 {
@@ -94,6 +95,8 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 		scrollBarTouchDim = new Dimension(25, 25);
 	private static ArrayList<VideoChannelPlayer>
 		videoChannelPlayers = new ArrayList<VideoChannelPlayer>();
+	private static String 
+		playerXml = "./Properties/data/VideoChannelPlayer.xml";
 	
 	public FrameMouseDragListener()
 	{
@@ -107,6 +110,11 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 		this.ks = ks;
 		this.parentButton = parentButton;
 		this.picLabel = picLabel;
+	}
+	
+	public static void setVideoChannelPlayerXml(FileSelection fs)
+	{
+		playerXml = fs.getRelativePath();
 	}
 	
 	public static boolean videoChannelPlayerJoyOpen()
@@ -396,26 +404,23 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 		return mi4;
 	}
 	
-	private CommandBuild getLaunchVideoChannelPlayer(JButtonLengthLimited jbll, String path, Point loc)
+	private VideoChannelPlayer getLaunchVideoChannelPlayer(JButtonLengthLimited jbll, String path, Point loc)
 	{
-		int port = HttpRequestProcessor.getPortNumber() + VideoChannelPlayer.PORT_NUMBER_MASK;
+		WidgetBuildController.getInstance().newWidgetBuild();
+		String [] args = new String[] {
+			"",
+			path,
+			loc.x + "," + loc.y
+		};
 		
-		CommandBuild cb = new CommandBuild();
-		cb.setCommand("java", new String[]{"-cp"}, new String[]{
-				"./Application Builder.jar", 
-				"ApplicationBuilder.ApplicationBuilder", 
-				"./Properties/data/VideoChannelPlayer.xml",
-				path,
-				jbll.getText(),
-				jbll.getFullLengthText(),
-				jbll.getName(),
-				port + "",
-				loc.x + "," + loc.y
-		});
+		ApplicationBuilder.setApplicationArgs(args);
+		WidgetBuildController.getInstance().readProperties(playerXml);//TODO.
+		WidgetBuildController.getInstance().generateGraphicalInterface(false);
+		VideoChannelPlayer vcp = (VideoChannelPlayer) WidgetBuildController.getInstance().getFrame();
+		vcp.parseArgs(this.parentButton, args);
+		WidgetBuildController.setSelectionIndex(0);
 		
-		LoggingMessages.printOut(LoggingMessages.combine(cb.getParameters()));
-		
-		return cb;
+		return vcp;
 	}
 	
 	@Override
@@ -455,6 +460,7 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 	@Override
 	public void buildVideoChannelPlayer(boolean reuseLocation)
 	{
+		Point launchPoint = new Point(ks.getLocationPoint().x + ks.getSize().width, ks.getLocationPoint().y);
 		if(isTouch)
 		{
 			if(vcpj == null)
@@ -467,7 +473,8 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 		{
 			if(vcp == null)
 			{
-				vcp = new VideoChannelPlayer(ks.getImageIconSmall(), this, parentButton, f);
+				vcp = getLaunchVideoChannelPlayer(parentButton, parentButton.getPath(), launchPoint);
+				//new VideoChannelPlayer(ks.getImageIconSmall(), this, parentButton, f);
 				videoChannelPlayers.add(vcp);
 			}
 			else
@@ -478,9 +485,12 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 					int limit = vcp.getVideoChannelListView().getChannelLimit();
 					videoChannelPlayers.remove(vcp);
 					vcp.dispose();
+//					vcp = (reuseLocation) 
+//						? new VideoChannelPlayer(ks.getImageIconSmall(), this, parentButton, loc)
+//						: new VideoChannelPlayer(ks.getImageIconSmall(), this, parentButton, f);
 					vcp = (reuseLocation) 
-						? new VideoChannelPlayer(ks.getImageIconSmall(), this, parentButton, loc)
-						: new VideoChannelPlayer(ks.getImageIconSmall(), this, parentButton, f);
+							? getLaunchVideoChannelPlayer(parentButton, parentButton.getPath(), loc)
+							: getLaunchVideoChannelPlayer(parentButton, parentButton.getPath(), launchPoint);
 					vcp.getVideoChannelListView().setChannelLimit(limit);
 					videoChannelPlayers.add(vcp);
 				}

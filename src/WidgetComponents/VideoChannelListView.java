@@ -133,7 +133,7 @@ public class VideoChannelListView extends JPanel implements ArrayActionListener
 	}
 	public void setChannelLimit(int channnelLimit)
 	{
-		this.channelLimit = channnelLimit;
+		channelLimit = channnelLimit;
 	}
 	
 	public static void setBorderColor(Color color)

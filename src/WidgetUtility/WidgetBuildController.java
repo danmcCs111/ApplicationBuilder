@@ -51,6 +51,7 @@ public class WidgetBuildController
 	private static ArrayList<WidgetReader> 
 		widgetReaders = new ArrayList<WidgetReader>();
 	private static int 
+		instanceCount = 0,
 		selInstance = 0;
 	
 	private HashMap<String, Object> 
@@ -60,9 +61,16 @@ public class WidgetBuildController
 		//adjusted to controlled instances.
 	}
 	
+	public int getInstanceCount()
+	{
+		return instanceCount;
+	}
+	
 	public void newWidgetBuild()
 	{
-		getInstance(++selInstance);
+		instanceCount++;
+		selInstance = instanceCount;
+		getInstance(selInstance);
 		widgetReaders.add(new WidgetReader(null));
 		WidgetComponent.resetIDCounter();	
 	}
@@ -107,6 +115,11 @@ public class WidgetBuildController
 	}
 	
 	public static WidgetBuildController getInstance() 
+	{
+		return getInstance(0);
+	}
+	
+	public static WidgetBuildController getSelectionInstance() 
 	{
 		return getInstance(selInstance);
 	}
