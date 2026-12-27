@@ -163,9 +163,14 @@ PostWidgetBuildProcessing, ButtonArray, ButtonArrayLoadingNotifier
 	{
 		
 	}
+	
 	public static void setVideoPlayerXml(FileSelection fs)
 	{
 		FrameMouseDragListener.setVideoChannelPlayerXml(fs);
+	}
+	public static void setVideoPlayerJoyXml(FileSelection fs)
+	{
+		FrameMouseDragListener.setVideoChannelPlayerJoyXml(fs);
 	}
 	public static void setLauncherRootPort(int rootPort)
 	{

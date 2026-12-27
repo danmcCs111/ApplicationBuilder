@@ -48,6 +48,7 @@ import WidgetComponents.SendHttpRequestPanel;
 import WidgetComponents.SwappableCollection;
 import WidgetComponents.TitleScroller;
 import WidgetComponents.VideoChannelPlayer;
+import WidgetComponents.VideoChannelPlayerJoy;
 import WidgetComponents.VideoChannelsPlayer;
 import WidgetComponents.WeatherGraphViewer;
 import WidgetComponents.XmlToEditor;
@@ -117,6 +118,7 @@ public class WidgetAttributes
 		INITIAL_CLASSES.add(JFrame.class);
 		INITIAL_CLASSES.add(ApplicationLayoutEditor.class);
 		INITIAL_CLASSES.add(VideoChannelPlayer.class);
+		INITIAL_CLASSES.add(VideoChannelPlayerJoy.class);
 		INITIAL_CLASSES.add(VideoChannelsPlayer.class);
 		INITIAL_CLASSES.add(OpenVideoChannelsUpdater.class);
 		INITIAL_CLASSES.add(ClipKey.class);
@@ -159,6 +161,7 @@ public class WidgetAttributes
 		COMPONENT_CLASSES.add(JButtonArray.class);
 		COMPONENT_CLASSES.add(JButtonArrayListPicture.class);
 		COMPONENT_CLASSES.add(VideoChannelPlayer.class);
+		COMPONENT_CLASSES.add(VideoChannelPlayerJoy.class);
 		COMPONENT_CLASSES.add(VideoChannelsPlayer.class);
 		COMPONENT_CLASSES.add(PageParserUploader.class);
 		COMPONENT_CLASSES.add(ReplicateDatabase.class);
@@ -353,6 +356,13 @@ public class WidgetAttributes
 				ExtendedAttributeParam.getMethodDefinition(ExtendedSetQueryEndpointAddress.class, ExtendedMethodArgDef.ExtendedAttributeStringParam.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedSetQueryPortNumber.class, ExtendedMethodArgDef.ExtendedInteger.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedOpenActionListener.class, ExtendedMethodArgDef.NameIdSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetBackgroundPanelColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetButtonBackgroundColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetButtonForegroundColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef())
+		});
+		EXTENDED_METHODS.put(VideoChannelPlayerJoy.class, new String [] {
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetupTaskbar.class, ExtendedMethodArgDef.ExtendedFileSelection.getMethodArgDef()),
+				ExtendedAttributeParam.getMethodDefinition(ExtendedSetLookAndFeel.class, ExtendedMethodArgDef.LookAndFeelClassNameSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedSetBackgroundPanelColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedSetButtonBackgroundColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef()),
 				ExtendedAttributeParam.getMethodDefinition(ExtendedSetButtonForegroundColorTemplate.class, ExtendedMethodArgDef.ColorSelection.getMethodArgDef())

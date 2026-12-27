@@ -30,9 +30,11 @@ import javax.swing.JScrollPane;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 
+import ActionListenersImpl.LaunchUrlActionListener;
 import Graphics2D.ColorTemplate;
 import Graphics2D.GraphicsUtil;
 import MouseListenersImpl.LookupOrCreateYoutube;
+import MouseListenersImpl.VideoSubSelectionLauncher;
 import MouseListenersImpl.YoutubeChannelVideo;
 import Properties.StringUtility;
 import WidgetComponentInterfaces.DurationLimitSubscriber;
@@ -333,6 +335,36 @@ public class VideoChannelPlayerJoy extends VideoChannelPlayer implements Duratio
 			VideoChannelListViewJoy.setMinimumMinute(-Math.abs(min));
 			break;
 		}
+	}
+	
+	public void load(JButtonLengthLimited parentButton, KeepSelectionSelector kss)
+	{
+		this.parentButton = parentButton;
+		
+		this.kss = kss;
+		listView = new VideoChannelListViewJoy();
+		buildWidgets();
+		GraphicsUtil.centerOnScreen(this);
+		
+		imageHomeButton.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				int button = e.getButton();
+				switch(button)
+				{
+				case MouseEvent.BUTTON1:
+					VideoSubSelectionLauncher.launchRequest(parentButton, -1);
+					urlSelect(parentButton);//highlight manually
+					LaunchUrlActionListener.notifyActionListeners(parentButton);
+					break;
+				case MouseEvent.BUTTON2:
+					VideoSubSelectionLauncher.launchRequest(parentButton, 1);
+					break;
+				case MouseEvent.BUTTON3://ignore
+					break;
+				}
+			}
+		});
 	}
 	
 }

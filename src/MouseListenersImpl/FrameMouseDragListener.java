@@ -36,6 +36,7 @@ import Properties.LoggingMessages;
 import WidgetComponentInterfaces.HighlightListener;
 import WidgetComponents.JButtonLengthLimited;
 import WidgetComponents.JMenuItemLaunchUrl;
+import WidgetComponents.KeepSelectionSelector;
 import WidgetComponents.VideoChannelListView;
 import WidgetComponents.VideoChannelPlayer;
 import WidgetComponents.VideoChannelPlayerJoy;
@@ -96,7 +97,8 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 	private static ArrayList<VideoChannelPlayer>
 		videoChannelPlayers = new ArrayList<VideoChannelPlayer>();
 	private static String 
-		playerXml = "./Properties/data/VideoChannelPlayer.xml";
+		playerXml = "./Properties/data/VideoChannelPlayer.xml",
+		playerXmlJoy = "./Properties/data/VideoChannelPlayerJoy.xml";
 	
 	public FrameMouseDragListener()
 	{
@@ -115,6 +117,11 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 	public static void setVideoChannelPlayerXml(FileSelection fs)
 	{
 		playerXml = fs.getRelativePath();
+	}
+	
+	public static void setVideoChannelPlayerJoyXml(FileSelection fs)
+	{
+		playerXmlJoy = fs.getRelativePath();
 	}
 	
 	public static boolean videoChannelPlayerJoyOpen()
@@ -423,6 +430,18 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 		return vcp;
 	}
 	
+	private VideoChannelPlayerJoy getLaunchVideoChannelPlayerJoy(JButtonLengthLimited jbll, String path, Point loc, KeepSelectionSelector kss)
+	{
+		WidgetBuildController.getInstance().newWidgetBuild();
+		WidgetBuildController.getInstance().readProperties(playerXmlJoy);//TODO.
+		WidgetBuildController.getInstance().generateGraphicalInterface(false);
+		VideoChannelPlayerJoy vcp = (VideoChannelPlayerJoy) WidgetBuildController.getInstance().getFrame();
+		vcp.load(this.parentButton, null);
+		WidgetBuildController.setSelectionIndex(0);
+		
+		return vcp;
+	}
+	
 	@Override
 	public void update()
 	{
@@ -465,7 +484,7 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 		{
 			if(vcpj == null)
 			{
-				vcpj = new VideoChannelPlayerJoy(f, null);
+				vcpj = getLaunchVideoChannelPlayerJoy(parentButton, parentButton.getPath(), launchPoint, null);
 			}
 			vcpj.setVideos(new ImageIcon(ks.getImg()), parentButton, FrameMouseDragListener.this.ycvs);
 		}
