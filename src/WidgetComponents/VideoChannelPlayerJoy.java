@@ -82,7 +82,9 @@ public class VideoChannelPlayerJoy extends VideoChannelPlayer implements Duratio
 	
 	public VideoChannelPlayerJoy()
 	{
-		
+		listView = new VideoChannelListViewJoy();
+		buildWidgets();
+		GraphicsUtil.centerOnScreen(this);
 	}
 
 	public VideoChannelPlayerJoy(Container parent, KeepSelectionSelector kss)
@@ -345,11 +347,7 @@ public class VideoChannelPlayerJoy extends VideoChannelPlayer implements Duratio
 	public void load(JButtonLengthLimited parentButton, KeepSelectionSelector kss)
 	{
 		this.parentButton = parentButton;
-		
 		this.kss = kss;
-		listView = new VideoChannelListViewJoy();
-		buildWidgets();
-		GraphicsUtil.centerOnScreen(this);
 		
 		imageHomeButton.addMouseListener(new MouseAdapter() {
 			@Override

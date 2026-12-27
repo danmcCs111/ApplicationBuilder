@@ -18,6 +18,7 @@ import javax.swing.JFrame;
 import ActionListeners.ArrayActionListener;
 import ActionListenersImpl.LaunchUrlActionListener;
 import Actions.CommandExecutor;
+import MouseListenersImpl.FrameMouseDragListener;
 import MouseListenersImpl.LookupOrCreateYoutube;
 import MouseListenersImpl.PicLabelMouseListener;
 import MouseListenersImpl.YoutubeChannelVideo;
@@ -123,7 +124,7 @@ public class HttpJoystickFuctionRequest implements ArrayActionListener
 	{
 		HttpJoystickFuctionRequest.ba = ba;
 		kss = new KeepSelectionSelector(ba);
-		vcp = new VideoChannelPlayerJoy(ba, kss);
+//		vcp = new VideoChannelPlayerJoy(ba, kss);
 	}
 
 	public static void buildVideoChannelPlayer() 
@@ -134,7 +135,9 @@ public class HttpJoystickFuctionRequest implements ArrayActionListener
 		kss.setSelected(false);
 		if(vcp == null)
 		{
-			vcp = new VideoChannelPlayerJoy(ba, kss);
+//			vcp = new VideoChannelPlayerJoy(ba, kss);
+			vcp = FrameMouseDragListener.getLaunchVideoChannelPlayerJoy(null);
+			vcp.setKeepSelectionSelector(kss);
 		}
 		
 		KeepSelection ks = kss.getSelectedKeep();
