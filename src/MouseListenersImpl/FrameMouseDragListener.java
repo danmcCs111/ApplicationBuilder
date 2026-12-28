@@ -155,6 +155,11 @@ public class FrameMouseDragListener extends MouseAdapter implements MouseListene
 		return videoChannelPlayers;
 	}
 	
+	public JButtonLengthLimited getParentButton()
+	{
+		return this.parentButton;
+	}
+	
 	@Override
 	public void mouseClicked(MouseEvent e) 
 	{

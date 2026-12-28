@@ -25,6 +25,7 @@ import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
+import ActionListenersImpl.LaunchUrlActionListener;
 import Graphics2D.GraphicsUtil;
 import ObjectTypeConversion.DirectorySelection;
 import Params.KeepSelection;
@@ -52,6 +53,7 @@ public class ImageMouseAdapter extends MouseAdapter implements ComboListDialogSe
 		PROPERTIES_FILE_EXTENSION = ".txt",
 		KEEP_MENU_OPTION_TEXT = "Keep",
 		VIEW_MENU_OPTION_TEXT = "View List",
+		OPEN_NEW_OPTION_TEXT = "Open New",
 //		KEEP_TITLE = "[Click Image]",
 		FILE_ARG_DELIMITER="@";
 	private static boolean
@@ -297,8 +299,30 @@ public class ImageMouseAdapter extends MouseAdapter implements ComboListDialogSe
 				}
 			});
 			
+			JMenuItem miOpenNew = new JMenuItem();
+			miOpenNew.setText(OPEN_NEW_OPTION_TEXT);
+			miOpenNew.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent ae) {
+					JButtonLengthLimited parentButton = null;
+					for(MouseListener ml : picLabel.getMouseListeners())
+					{
+						if(ml instanceof FrameMouseDragListener)
+						{
+							parentButton = ((FrameMouseDragListener) ml).getParentButton();
+						}
+					}
+					if(parentButton != null)
+					{
+						String [] args = LaunchUrlActionListener.buildCommand(parentButton, 1);
+						LaunchUrlActionListener.executeProcess(1, args);
+					}
+				}
+			});
+			
 			pm.add(miKeep);
 			pm.add(miView);
+			pm.add(miOpenNew);
 			component.add(pm);
 			pm.show(component, component.getBounds().width/2, 0);
 		}
