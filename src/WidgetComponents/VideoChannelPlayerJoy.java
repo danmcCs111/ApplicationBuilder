@@ -298,7 +298,12 @@ public class VideoChannelPlayerJoy extends VideoChannelPlayer implements Duratio
 						ml.mouseClicked(e);
 					}
 					break;
-				case MouseEvent.BUTTON3://ignore
+				case MouseEvent.BUTTON3:
+					for(MouseListener ml : parentButton.getMouseListeners())
+					{
+						e.setSource(parentButton);
+						ml.mouseClicked(e);
+					}
 					break;
 				}
 			}
@@ -363,7 +368,8 @@ public class VideoChannelPlayerJoy extends VideoChannelPlayer implements Duratio
 				case MouseEvent.BUTTON2:
 					VideoSubSelectionLauncher.launchRequest(parentButton, 1);
 					break;
-				case MouseEvent.BUTTON3://ignore
+				case MouseEvent.BUTTON3:
+					VideoSubSelectionLauncher.launchRequest(parentButton, 1);
 					break;
 				}
 			}

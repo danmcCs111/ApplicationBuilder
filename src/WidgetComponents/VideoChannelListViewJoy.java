@@ -2,7 +2,6 @@ package WidgetComponents;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -20,8 +19,6 @@ import java.util.Map;
 import javax.swing.AbstractButton;
 import javax.swing.JFrame;
 import javax.swing.JList;
-import javax.swing.JMenuItem;
-import javax.swing.JPopupMenu;
 
 import ActionListeners.ArrayActionListener;
 import ActionListenersImpl.LaunchUrlActionListener;
@@ -40,9 +37,6 @@ public class VideoChannelListViewJoy extends VideoChannelListView implements Arr
 {
 	private static final long serialVersionUID = 1L;
 	
-	private static final String 
-		POPUP_OPEN = "OPEN",
-		POPUP_OPEN_NEW = "OPEN NEW";
 	private static final SimpleDateFormat 
 		SDF_UPLOAD_SHORT = new SimpleDateFormat("MM/dd/yyyy");
 	private static int
@@ -160,7 +154,7 @@ public class VideoChannelListViewJoy extends VideoChannelListView implements Arr
 					switch(e.getButton())
 					{
 					case MouseEvent.BUTTON3:
-						sendMouseClick(MouseEvent.BUTTON1);
+						sendMouseClick(MouseEvent.BUTTON3);
 						break;
 					case MouseEvent.BUTTON2:
 						sendMouseClick(MouseEvent.BUTTON2);
@@ -270,26 +264,30 @@ public class VideoChannelListViewJoy extends VideoChannelListView implements Arr
 				case MouseEvent.BUTTON2:
 					vssl.get(key).performLaunch(jbll, 1);
 					break;
-				case MouseEvent.BUTTON3:
-					JPopupMenu rClickMenu = new JPopupMenu();
-					JMenuItem open = new JMenuItem(POPUP_OPEN);
-					open.addActionListener(new ActionListener() {
-						@Override
-						public void actionPerformed(ActionEvent e) {
-							vssl.get(key).performLaunch(jbll);
-							performSelect(hl, index);
-						}
-					});
-					JMenuItem openNewTab = new JMenuItem(POPUP_OPEN_NEW);
-					openNewTab.addActionListener(new ActionListener() {
-						@Override
-						public void actionPerformed(ActionEvent e) {
-							vssl.get(key).performLaunch(jbll, 1);
-						}
-					});
-					rClickMenu.add(open);
-					rClickMenu.add(openNewTab);
-					rClickMenu.show(jbll, e.getX(), e.getY());
+				case MouseEvent.BUTTON3: //TODO pop-up interferes with focus lost dropping window. favor controller over touch long-press.
+//					JPopupMenu rClickMenu = new JPopupMenu();
+//					JMenuItem open = new JMenuItem(POPUP_OPEN);
+//					open.addActionListener(new ActionListener() {
+//						@Override
+//						public void actionPerformed(ActionEvent e) {
+//							vssl.get(key).performLaunch(jbll);
+//							urlSelect(jbll);//highlight manually
+//							LaunchUrlActionListener.notifyActionListeners(jbll);
+//						}
+//					});
+//					JMenuItem openNewTab = new JMenuItem(POPUP_OPEN_NEW);
+//					openNewTab.addActionListener(new ActionListener() {
+//						@Override
+//						public void actionPerformed(ActionEvent e) {
+//							vssl.get(key).performLaunch(jbll, 1);
+//						}
+//					});
+//					listItems.setSelectedIndex(listItems.locationToIndex(e.getPoint()));
+//					rClickMenu.add(open);
+//					rClickMenu.add(openNewTab);
+//					rClickMenu.show(listItems, e.getX(), e.getY());
+//					break;
+					vssl.get(key).performLaunch(jbll, 1);
 					break;
 				}
 			}
