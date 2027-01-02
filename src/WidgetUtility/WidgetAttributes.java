@@ -123,7 +123,7 @@ public class WidgetAttributes
 		INITIAL_CLASSES.add(OpenVideoChannelsUpdater.class);
 		INITIAL_CLASSES.add(ClipKey.class);
 	}
-	private static final ArrayList<Class<?>> 
+	public static final ArrayList<Class<?>> 
 		COMPONENT_CLASSES = new ArrayList<Class<?>>();
 	static {
 		COMPONENT_CLASSES.add(JFrame.class);
@@ -415,11 +415,54 @@ public class WidgetAttributes
 		initialLoad();
 	}
 	
+	public static String getClassNameString(String classNameSuffix, ArrayList<Class<?>> componentClasses)
+	{
+		String packageName = "";
+		for(Class<?> c : componentClasses)
+		{
+			if(c.getName().endsWith(classNameSuffix))
+			{
+				if(!classNameSuffix.startsWith(c.getName()))
+				{
+					packageName = c.getPackageName()+".";//include package name 
+				}
+				break;
+			}
+		}
+		return packageName + classNameSuffix;
+	}
+	
+	public static ArrayList<String> generateClassesMethodApiList(Class<?> componentClass, String methodPrefixFilter)
+	{
+		ArrayList<String> classMethods = new ArrayList<String>();
+		
+		for (Method m : componentClass.getMethods())
+		{
+			String methodName = m.getName();
+			String paramName = " [";
+			for (int i =0; i < m.getParameterCount(); i++)
+			{
+				Parameter p = m.getParameters()[i];
+				paramName += p.toString();
+				if(m.getParameterCount() > i+1)
+				{
+					paramName += ", ";
+				}
+			}
+			methodName += paramName + "]";
+			if(methodName.startsWith(methodPrefixFilter))
+			{
+				classMethods.add(methodName);
+			}
+		}
+		return classMethods;
+	}
+	
 	public static ArrayList<Class<?>> getInitialComponents()
 	{
 		return INITIAL_CLASSES;
 	}
-
+	
 	public static ArrayList<XmlToWidgetGenerator> setAttribute(ClassTypeHandler classTypeHandler, String method, String ... params)
 	{
 		JScrollPane pane = new JScrollPane();
@@ -463,31 +506,14 @@ public class WidgetAttributes
 		return setAttribute(classTypeHandler, methodDef,  new String []{""});
 	}
 	
-	public static void addClassAndSetters(ClassAndSetters classAndSetters)
-	{
-		classesAndSetters.add(classAndSetters);
-	}
-	
 	public static ArrayList<ClassAndSetters> getClassAndSetters()
 	{
 		return classesAndSetters;
 	}
 	
-	public static String getClassNameString(String classNameSuffix)
+	private static void addClassAndSetters(ClassAndSetters classAndSetters)
 	{
-		String packageName = "";
-		for(Class<?> c : COMPONENT_CLASSES)
-		{
-			if(c.getName().endsWith(classNameSuffix))
-			{
-				if(!classNameSuffix.startsWith(c.getName()))
-				{
-					packageName = c.getPackageName()+".";//include package name 
-				}
-				break;
-			}
-		}
-		return packageName + classNameSuffix;
+		classesAndSetters.add(classAndSetters);
 	}
 	
 	private static void initialLoad()
@@ -524,29 +550,4 @@ public class WidgetAttributes
 		}
 	}
 	
-	private static ArrayList<String> generateClassesMethodApiList(Class<?> componentClass, String methodPrefixFilter)
-	{
-		ArrayList<String> classMethods = new ArrayList<String>();
-		
-		for (Method m : componentClass.getMethods())
-		{
-			String methodName = m.getName();
-			String paramName = " [";
-			for (int i =0; i < m.getParameterCount(); i++)
-			{
-				Parameter p = m.getParameters()[i];
-				paramName += p.toString();
-				if(m.getParameterCount() > i+1)
-				{
-					paramName += ", ";
-				}
-			}
-			methodName += paramName + "]";
-			if(methodName.startsWith(methodPrefixFilter))
-			{
-				classMethods.add(methodName);
-			}
-		}
-		return classMethods;
-	}
 }

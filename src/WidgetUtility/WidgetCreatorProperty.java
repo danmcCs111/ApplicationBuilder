@@ -31,7 +31,7 @@ public class WidgetCreatorProperty
 	public WidgetCreatorProperty(String componentNameWithID, ArrayList<String> settings, String parentNodeTextWithID) 
 	{
 		this.setRefId(componentNameWithID);
-		this.className = WidgetAttributes.getClassNameString(getRef());
+		this.className = WidgetAttributes.getClassNameString(getRef(), WidgetAttributes.COMPONENT_CLASSES);
 		this.settings = settings;
 		for (String s : settings)
 		{

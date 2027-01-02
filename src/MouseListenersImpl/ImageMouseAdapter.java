@@ -66,7 +66,7 @@ public class ImageMouseAdapter extends MouseAdapter implements ComboListDialogSe
 		keeps = new ArrayList<KeepSelection>();//The whole app
 	
 	private ArrayList<KeepSelection> 
-		keepsCurrentCollection = new ArrayList<KeepSelection>();//instance
+		keepsCurrentCollection = new ArrayList<KeepSelection>();
 	private KeepSelection 
 		previewKeep;
 	private JFrame 
